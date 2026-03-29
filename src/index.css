@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 25% 5%;
+    --foreground: 190 100% 90%;
+    --card: 230 30% 8%;
+    --card-foreground: 190 100% 90%;
+    --popover: 230 30% 8%;
+    --popover-foreground: 190 100% 90%;
+    --primary: 190 100% 50%;
+    --primary-foreground: 230 25% 5%;
+    --secondary: 270 80% 60%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 230 20% 15%;
+    --muted-foreground: 190 40% 60%;
+    --accent: 270 80% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 190 40% 20%;
+    --input: 230 20% 15%;
+    --ring: 190 100% 50%;
+    --radius: 0.75rem;
+    --neon-cyan: 190 100% 50%;
+    --neon-purple: 270 80% 60%;
+    --neon-pink: 320 80% 55%;
+    --neon-blue: 220 90% 55%;
+    --sidebar-background: 230 25% 5%;
+    --sidebar-foreground: 190 100% 90%;
+    --sidebar-primary: 190 100% 50%;
+    --sidebar-primary-foreground: 230 25% 5%;
+    --sidebar-accent: 270 80% 60%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 190 40% 20%;
+    --sidebar-ring: 190 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Rajdhani', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-glow-cyan {
+    text-shadow: 0 0 10px hsl(190 100% 50% / 0.8), 0 0 30px hsl(190 100% 50% / 0.4), 0 0 60px hsl(190 100% 50% / 0.2);
+  }
+  .text-glow-purple {
+    text-shadow: 0 0 10px hsl(270 80% 60% / 0.8), 0 0 30px hsl(270 80% 60% / 0.4);
+  }
+  .box-glow-cyan {
+    box-shadow: 0 0 15px hsl(190 100% 50% / 0.5), 0 0 40px hsl(190 100% 50% / 0.2), inset 0 0 15px hsl(190 100% 50% / 0.1);
+  }
+  .box-glow-purple {
+    box-shadow: 0 0 15px hsl(270 80% 60% / 0.5), 0 0 40px hsl(270 80% 60% / 0.2), inset 0 0 15px hsl(270 80% 60% / 0.1);
+  }
+  .neon-border {
+    border: 1px solid hsl(190 100% 50% / 0.5);
+    box-shadow: 0 0 10px hsl(190 100% 50% / 0.3), inset 0 0 10px hsl(190 100% 50% / 0.1);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+@keyframes particle-rise {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-20px) translateX(30px); opacity: 0; }
+}
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+@keyframes star-drift {
+  0% { transform: translateY(0) translateX(0); opacity: 0.2; }
+  25% { opacity: 0.8; }
+  50% { transform: translateY(-15px) translateX(5px); opacity: 0.3; }
+  75% { opacity: 0.9; }
+  100% { transform: translateY(0) translateX(0); opacity: 0.2; }
+}
+@keyframes grid-scan {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(40px); }
+}
+@keyframes glow-line {
+  0% { transform: translateX(-100%); opacity: 0; }
+  50% { opacity: 0.6; }
+  100% { transform: translateX(100vw); opacity: 0; }
+}
+@keyframes btn-pulse {
+  0%, 100% { box-shadow: 0 0 15px hsl(190 100% 50% / 0.4); }
+  50% { box-shadow: 0 0 25px hsl(190 100% 50% / 0.7), 0 0 50px hsl(270 80% 60% / 0.3); }
+}
